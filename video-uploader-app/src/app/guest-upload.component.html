@@ -1,0 +1,21 @@
+<div>
+  <div *ngIf="uploadState !== 'done'">
+    <input type="file" accept="video/*" (change)="onFileSelected($event)"
+           [disabled]="uploadState === 'uploading'" />
+    <button (click)="upload()" [disabled]="!selectedFile || uploadState === 'uploading'">
+      Upload
+    </button>
+    <p *ngIf="uploadState === 'uploading'">Uploading... {{ uploadProgress }}%</p>
+    <p *ngIf="uploadState === 'error'">{{ errorMessage }}</p>
+  </div>
+  <div *ngIf="uploadState === 'done'">
+    <p>Upload complete.</p>
+    <div *ngIf="isNewSessionMode">
+      <p>Share this link with your coach:</p>
+      <p>{{ resultingHostLink }}</p>
+    </div>
+    <div *ngIf="!isNewSessionMode">
+      <p>You may contact the host now.</p>
+    </div>
+  </div>
+</div>

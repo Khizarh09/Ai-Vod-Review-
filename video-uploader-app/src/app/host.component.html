@@ -1,0 +1,12 @@
+<div>
+  <div *ngIf="!sessionId">
+    <button (click)="createSession()">Create Session</button>
+  </div>
+  <div *ngIf="sessionId">
+    <p>Share this link: {{ shareLink }}</p>
+    <div *ngIf="!videoUrl"><p>Waiting for the guest to upload...</p></div>
+    <div *ngIf="videoUrl">
+      <video width="640" height="360" controls [src]="videoUrl"></video>
+    </div>
+  </div>
+</div>
